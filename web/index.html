@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="session" content="__SESSION__">
+<title>谱探 · SpecDetective</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <rect width="38" height="38" rx="11" fill="#006f66"/>
+        <path d="M6 26h26M10 22v-5m6 5V7m6 15V12m6 10v-3" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <strong>谱探</strong><span>SpecDetective</span>
+    </div>
+    <nav aria-label="分析类型">
+      <button data-mode="hrms-msms" aria-pressed="true">谱图分析</button>
+      <button data-mode="lc-mrm">离子通道</button>
+      <button data-mode="library">文献方法库</button>
+    </nav>
+    <div class="status"><i></i><span id="net">本地运行</span>
+      <button id="help">使用说明</button>
+    </div>
+  </div>
+</header>
+<main>
+  <aside>
+    <form id="input">
+      <div class="row"><h2>分析输入</h2><button id="example" class="link" type="button">载入示例</button></div>
+      <div id="fields"></div>
+      <button class="primary" id="run" type="submit" disabled>开始筛查</button>
+      <p id="error" role="alert" hidden></p>
+    </form>
+    <div class="resources">
+      <b>本地数据</b>
+      <div>候选结构 <span>PubChemLite</span></div>
+      <div>相似谱图 <span>MassBank</span></div>
+      <div>方法记录 <span id="libVersion">载入中</span></div>
+      <p id="coverage"></p>
+    </div>
+  </aside>
+  <div id="workspace">
+    <div id="notice" role="status">正在载入本地数据库…</div>
+    <article id="output" hidden></article>
+  </div>
+</main>
+<footer>谱探 · 环境污染物筛查 <span>方法数据 © Zhou &amp; Xiong　CC BY 4.0　DOI 10.57760/sciencedb.msdc.00077</span></footer>
+<dialog id="guide">
+  <h2>如何使用谱探</h2>
+  <p><b>谱图分析</b>　输入准确母离子 m/z 与加合物。串联谱请另提供两列碎片 m/z 与强度。可粘贴或导入 UTF-8 文本。单击候选行，可以切换对应结构、文献方法和碎片标记。</p>
+  <p><b>离子通道</b>　MRM 每行一对 Q1、Q3。单级离子以空格分隔。同一次查询的通道须对应同一分析对象。试试 GC-MRM 示例，观察共用通道产生的多个候选。</p>
+  <p><b>文献方法库</b>　支持英文名称、缩写、CAS、分子式与结构键。保留时间、离子与碰撞能按原记录展示，不同来源不拼成谱图。</p>
+  <p>默认使用本机工具。历史模型回放仅对指定公开谱图可见。需要实时模型时请另用“启动谱探_AI可选”，分析前页面会再次提示外发和费用。</p>
+  <p>计算结果供疑似筛查。方法匹配不代表检出，无候选也不能排除目标物。导出 JSON 可保存本次输入及结果。</p>
+  <form method="dialog"><button class="primary">返回工作台</button></form>
+</dialog>
+</body>
+</html>

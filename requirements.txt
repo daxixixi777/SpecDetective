@@ -1,0 +1,21 @@
+# Core scientific & cheminformatics
+numpy>=1.24,<2.3
+pandas>=2.0
+scipy>=1.11
+rdkit>=2023.9
+lightgbm>=4.0
+
+# Mass spectrometry tools
+msbuddy==2.1.2
+matchms==1.0.0
+
+# LLM Agent & API
+openai>=1.55.0
+python-dotenv>=1.0.1
+pydantic>=2.7.0,<3
+filelock>=3.12
+
+# Workflow, CLI & visualization
+tqdm>=4.66.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
